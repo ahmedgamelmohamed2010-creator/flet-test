@@ -23,3 +23,6 @@ copyright = "Copyright 2026"
 
 [tool.flet.android]
 min_sdk_version = 24
+
+[tool.flet.android.permission]
+"android.permission.MANAGE_EXTERNAL_STORAGE" = true
