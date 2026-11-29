@@ -1,4 +1,3 @@
-
 name: Build Flet Android APK
 
 on:
@@ -23,7 +22,6 @@ jobs:
           runner-python-version: "3.13"
           bundled-python-version: "3.13"
           build-number: ${{ github.run_number }}
-          extra-args: "--include-packages flet_permission_handler"
 
       - name: Upload APK archive
         uses: actions/upload-artifact@v7
