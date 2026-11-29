@@ -5,7 +5,8 @@ version = "1.0.0"
 description = "Flet Arabic Demo App"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-    "flet"
+    "flet",
+     "flet_permission_handler" 
 ]
 
 [dependency-groups]
