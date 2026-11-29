@@ -1,32 +1,29 @@
+[project]
+name = "flet-arabic"
+version = "1.0.0"
+description = "Flet Arabic Demo App"
+requires-python = ">=3.13,<3.14"
 
-name: Build Flet Android APK
+dependencies = [
+    "flet>=0.86.0",
+    "flet-permission-handler",
+]
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+[dependency-groups]
+dev = [
+    "flet-cli",
+    "flet-desktop",
+    "flet-web",
+]
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+[tool.flet]
+org = "com.example"
+product = "Flet Arabic"
+company = "Ahmed"
+copyright = "Copyright 2026"
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+[tool.flet.android]
+min_sdk_version = 24
 
-      - name: Build APK
-        id: build
-        uses: flet-dev/flet-build-action@v1
-        with:
-          target: apk
-          runner-python-version: "3.13"
-          bundled-python-version: "3.13"
-          build-number: ${{ github.run_number }}
-
-      - name: Upload APK archive
-        uses: actions/upload-artifact@v7
-        with:
-          path: ${{ steps.build.outputs.archive-path }}
-          archive: false
-          if-no-files-found: error
+[tool.flet.android.permission]
+"android.permission.MANAGE_EXTERNAL_STORAGE" = true
